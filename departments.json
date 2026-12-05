@@ -1,0 +1,26 @@
+[
+  {
+    "department_id": "DEPT001",
+    "department_name": "Computer Science and Engineering"
+  },
+  {
+    "department_id": "DEPT002",
+    "department_name": "Artificial Intelligence and Machine Learning"
+  },
+  {
+    "department_id": "DEPT003",
+    "department_name": "Information Science and Engineering"
+  },
+  {
+    "department_id": "DEPT004",
+    "department_name": "Electronics and Communication Engineering"
+  },
+  {
+    "department_id": "DEPT005",
+    "department_name": "Mechanical Engineering"
+  },
+  {
+    "department_id": "DEPT006",
+    "department_name": "Civil Engineering"
+  }
+]

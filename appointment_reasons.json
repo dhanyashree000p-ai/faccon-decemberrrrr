@@ -1,0 +1,38 @@
+[
+  {
+    "reason_id": "RSN001",
+    "reason_name": "Subject / Concept Doubt"
+  },
+  {
+    "reason_id": "RSN002",
+    "reason_name": "AICTE Activity Points Review"
+  },
+  {
+    "reason_id": "RSN003",
+    "reason_name": "Attendance / Lab Record Clarification"
+  },
+  {
+    "reason_id": "RSN004",
+    "reason_name": "Academic Performance & Mentoring"
+  },
+  {
+    "reason_id": "RSN005",
+    "reason_name": "Administrative / Fee Clearance"
+  },
+  {
+    "reason_id": "RSN006",
+    "reason_name": "Mini / Final Year Project Guidance"
+  },
+  {
+    "reason_id": "RSN007",
+    "reason_name": "Internship / Research Recommendation"
+  },
+  {
+    "reason_id": "RSN008",
+    "reason_name": "Internal / Exam Evaluation Query"
+  },
+  {
+    "reason_id": "RSN010",
+    "reason_name": "Other Academic Matter"
+  }
+]

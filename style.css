@@ -1,0 +1,394 @@
+:root {
+  --bg: #f3f5f9;
+  --sf: #ffffff;
+  --tx: #13203b;
+  --mu: #586480;
+  --bd: #d3d9e4;
+  --nv: #1b2a4a;
+  --ac: #2d4f8f;
+  --sel: #e4ebf8;
+  --ok: #1b6842;
+  --wn: #80540a;
+  --er: #9b2a2a;
+  --on: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1626;
+    --sf: #16213a;
+    --tx: #e6ebf5;
+    --mu: #9aa6c0;
+    --bd: #2b3957;
+    --nv: #0a1222;
+    --ac: #7fa3e6;
+    --sel: #22345c;
+    --ok: #6fcf9b;
+    --wn: #e0b25a;
+    --er: #f08b8b;
+    --on: #0a1222;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--tx);
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+h1, h2, h3, .logo, .mono {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+h1 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+h2 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 22px 0 8px;
+}
+
+h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 14px 0 6px;
+}
+
+.top {
+  background: var(--nv);
+  color: #fff;
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--bd);
+}
+
+.logo {
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+.top-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #c4cde2;
+  font-size: 13px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: calc(100vh - 54px);
+}
+
+@media (max-width: 820px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.side {
+  background: var(--sf);
+  border-right: 1px solid var(--bd);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-btn {
+  text-align: left;
+  background: transparent;
+  color: var(--tx);
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-btn:hover {
+  background: var(--bg);
+}
+
+.nav-btn.active {
+  background: var(--sel);
+  border-color: var(--ac);
+  color: var(--ac);
+  font-weight: 600;
+}
+
+.main {
+  padding: 24px 28px;
+  max-width: 1120px;
+}
+
+.lg {
+  max-width: 480px;
+  margin: 5vh auto;
+  padding: 0 20px;
+}
+
+.card {
+  background: var(--sf);
+  border: 1px solid var(--bd);
+  border-radius: 6px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.t {
+  background: var(--sf);
+  border: 1px solid var(--bd);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin: 8px 0;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.stat-val {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--ac);
+}
+
+.mu {
+  font-size: 13px;
+  color: var(--mu);
+}
+
+label {
+  display: block;
+  margin: 12px 0 4px;
+  font-weight: 500;
+  font-size: 13.5px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--bd);
+  border-radius: 5px;
+  background: var(--sf);
+  color: var(--tx);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 2px;
+}
+
+.b1 {
+  background: var(--ac);
+  color: var(--on);
+  border: 1px solid var(--ac);
+  border-radius: 5px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.b1:hover {
+  opacity: 0.92;
+}
+
+.b2 {
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--bd);
+  border-radius: 5px;
+  padding: 7px 13px;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.b2:hover {
+  background: var(--sel);
+  border-color: var(--ac);
+}
+
+.b3 {
+  background: transparent;
+  color: var(--er);
+  border: 1px solid var(--er);
+  border-radius: 5px;
+  padding: 6px 11px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.b3:hover {
+  background: var(--er);
+  color: #fff;
+}
+
+.b4 {
+  background: transparent;
+  color: var(--ok);
+  border: 1px solid var(--ok);
+  border-radius: 5px;
+  padding: 6px 11px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.b4:hover {
+  background: var(--ok);
+  color: #fff;
+}
+
+.bd {
+  display: inline-block;
+  border: 1px solid var(--bd);
+  border-radius: 4px;
+  padding: 1px 7px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.bd.ok {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.bd.wn {
+  border-color: var(--wn);
+  color: var(--wn);
+}
+
+.bd.er {
+  border-color: var(--er);
+  color: var(--er);
+}
+
+.al {
+  padding: 10px 12px;
+  border-radius: 5px;
+  border: 1px solid var(--wn);
+  color: var(--wn);
+  background: var(--sf);
+  margin: 10px 0;
+  font-size: 13.5px;
+}
+
+.al.ok {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.al.er {
+  border-color: var(--er);
+  color: var(--er);
+}
+
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sl {
+  padding: 7px 12px;
+  border: 1px solid var(--ac);
+  border-radius: 5px;
+  background: var(--sf);
+  color: var(--ac);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sl.selected {
+  background: var(--ac);
+  color: var(--on);
+}
+
+.sl:disabled {
+  border-color: var(--bd);
+  color: var(--mu);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+th, td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--bd);
+}
+
+th {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--mu);
+  font-weight: 600;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--ac);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  font-size: 13.5px;
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

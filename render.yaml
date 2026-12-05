@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: fac-con
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: CLERK_PUBLISHABLE_KEY
+        sync: false
+      - key: CLERK_SECRET_KEY
+        sync: false
+      - key: ADMIN_EMAIL
+        value: dhanyashreep25.aiml@saividya.ac.in,facconfacultyconnect@gmail.com
+      - key: EMERGENT_EMAIL_KEY
+        sync: false
