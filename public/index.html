@@ -18,6 +18,57 @@
       </div>
     </div>
   </div>
+
+  <!-- Automatically upgrades legacy Clerk CDN scripts injected by app.js to latest Core 3 (@clerk/ui + @clerk/clerk-js) -->
+  <script type="module">
+    import { Clerk } from 'https://esm.sh/@clerk/clerk-js@latest';
+
+    const origAppendChild = Element.prototype.appendChild;
+    Element.prototype.appendChild = function (el) {
+      if (
+        el &&
+        el.tagName === 'SCRIPT' &&
+        el.src &&
+        el.src.includes('clerk.browser.js')
+      ) {
+        const publishableKey =
+          el.getAttribute('data-clerk-publishable-key') ||
+          window.__CLERK_PUBLISHABLE_KEY;
+
+        if (publishableKey) {
+          const clerkDomain = atob(publishableKey.split('_')[2]).slice(0, -1);
+          const uiScript = document.createElement('script');
+          uiScript.src = `https://${clerkDomain}/npm/@clerk/ui@1/dist/ui.browser.js`;
+          uiScript.async = true;
+          uiScript.crossOrigin = 'anonymous';
+
+          uiScript.onload = async () => {
+            try {
+              const clerkInstance = new Clerk(publishableKey);
+              const origLoad = clerkInstance.load.bind(clerkInstance);
+              clerkInstance.load = (opts = {}) =>
+                origLoad({
+                  ...opts,
+                  ui: { ClerkUI: window.__internal_ClerkUICtor },
+                });
+              window.Clerk = clerkInstance;
+              if (typeof el.onload === 'function') el.onload();
+            } catch (err) {
+              if (typeof el.onerror === 'function') el.onerror(err);
+            }
+          };
+
+          uiScript.onerror = (err) => {
+            if (typeof el.onerror === 'function') el.onerror(err);
+          };
+
+          return origAppendChild.call(this, uiScript);
+        }
+      }
+      return origAppendChild.call(this, el);
+    };
+  </script>
+
   <script src="/app.js"></script>
 </body>
 </html>
