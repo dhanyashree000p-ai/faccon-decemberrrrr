@@ -142,7 +142,7 @@ function connectSSE() {
 // Auth Actions
 async function handleSignIn(e) {
   e.preventDefault();
-  setFlash(null, null);
+   state.flash = null;
   const identifier = document.getElementById('login-email').value.trim();
   const password = document.getElementById('login-password').value;
   try {
@@ -159,7 +159,7 @@ async function handleSignIn(e) {
 }
 
 async function handleGoogleOAuth() {
-  setFlash(null, null);
+  state.flash = null;
   try {
     await state.clerk.client.signIn.authenticateWithRedirect({
       strategy: 'oauth_google',
@@ -173,7 +173,7 @@ async function handleGoogleOAuth() {
 
 async function handleSignUp(e, role) {
   e.preventDefault();
-  setFlash(null, null);
+  
   const emailAddress = document.getElementById(role === 'student' ? 'reg-student-email' : 'reg-faculty-email').value.trim();
   const password = document.getElementById(role === 'student' ? 'reg-student-password' : 'reg-faculty-password').value;
   const fullName = document.getElementById(role === 'student' ? 'reg-student-name' : 'reg-faculty-name').value.trim();
