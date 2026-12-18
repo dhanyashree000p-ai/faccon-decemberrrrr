@@ -243,28 +243,35 @@ async function handleVerifySignUpOtp(e) {
   }
 }
 
-async function handleCompleteOAuthProfile(e, role) {
+async function handleCompleteOAuthProfile(e) {
   e.preventDefault();
-   state.flash = null;
+  state.flash = null;
+
+  const role = state.oauthRole || 'student';
+
   try {
-    const body = role === 'student'
-      ? {
-          role: 'student',
-          full_name: document.getElementById('oauth-name').value.trim(),
-          usn: document.getElementById('oauth-usn').value.trim(),
-          department_id: document.getElementById('oauth-dept').value,
-          semester: document.getElementById('oauth-sem').value,
-          section: document.getElementById('oauth-sec').value
-        }
-      : {
-          role: 'faculty',
-          full_name: document.getElementById('oauth-name').value.trim(),
-          department_id: document.getElementById('oauth-dept').value,
-          designation: document.getElementById('oauth-designation').value.trim(),
-          cabin_location: document.getElementById('oauth-cabin').value.trim()
-        };
-    await api('/api/auth/profile', { method: 'POST', body });
+    let body = {
+      role: role,
+      full_name: document.getElementById('oauth-name').value.trim(),
+      department_id: document.getElementById('oauth-dept').value
+    };
+
+    if (role === 'student') {
+      body.usn = document.getElementById('oauth-usn').value.trim();
+      body.semester = document.getElementById('oauth-sem').value;
+      body.section = document.getElementById('oauth-sec').value;
+    } else {
+      body.designation = document.getElementById('oauth-designation').value.trim();
+      body.cabin_location = document.getElementById('oauth-cabin').value.trim();
+    }
+
+    await api('/api/auth/profile', {
+      method: 'POST',
+      body: body
+    });
+
     await syncSession();
+
   } catch (err) {
     setFlash('er', err.message);
   }
@@ -496,7 +503,7 @@ return `${renderHeader()}<div class="lg"><div class="card">
     </button>
   </div>
 
-  <form onsubmit="handleCompleteOAuthProfile(event, '${roleChoice}')">
+<form onsubmit="handleCompleteOAuthProfile(event)">
     <label>Full Name</label>
     <input id="oauth-name" required value="${esc(state.clerk?.user?.fullName || '')}" />
 
