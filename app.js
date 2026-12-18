@@ -238,7 +238,7 @@ async function handleVerifySignUpOtp(e) {
 
 async function handleCompleteOAuthProfile(e, role) {
   e.preventDefault();
-  setFlash(null, null);
+   state.flash = null;
   try {
     const body = role === 'student'
       ? {
