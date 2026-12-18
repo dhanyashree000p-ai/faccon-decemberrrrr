@@ -7,6 +7,7 @@ const state = {
   otpPending: false,
   resetStage: 'request',
   flash: null,
+  oauthRole: 'student',
   selectedFacultyId: '',
   selectedDate: new Date(Date.now() + 86400000).toISOString().slice(0, 10),
   slots: [],
@@ -15,6 +16,12 @@ const state = {
   searchQuery: '',
   deptFilter: '',
   sse: null
+};
+
+window.selectOAuthRole = function(role) {
+  if (role !== 'student' && role !== 'faculty') return;
+  state.oauthRole = role;
+  render();
 };
 
 function esc(v) {
@@ -459,61 +466,77 @@ function renderOnboardingOrPending() {
     </div></div>`;
   }
 
-  // Complete profile after Google OAuth
-  const roleChoice = state.oauthRole || 'student';
-  const depts = `
-    <option value="DEPT001">Computer Science and Engineering</option>
-    <option value="DEPT002">Artificial Intelligence and Machine Learning</option>
-    <option value="DEPT003">Information Science and Engineering</option>
-    <option value="DEPT004">Electronics and Communication Engineering</option>
-    <option value="DEPT005">Mechanical Engineering</option>
-    <option value="DEPT006">Civil Engineering</option>`;
+// Complete profile after Google OAuth
+const roleChoice = state.oauthRole || 'student';
 
-  return `${renderHeader()}<div class="lg"><div class="card">
-    <h1>Complete Your FAC-CON Profile</h1>
-    <p class="mu">Signed in as <strong>${esc(u.email)}</strong>. Select your institutional role to continue.</p>
-    ${flashHtml}
-    <div style="display:flex;gap:8px;margin:12px 0;">
-      <button type="button" class="${roleChoice==='student'?'b1':'b2'}" onclick="state.oauthRole='student';render()">I am a Student</button>
-      <button type="button" class="${roleChoice==='faculty'?'b1':'b2'}" onclick="state.oauthRole='faculty';render()">I am Faculty</button>
-    </div>
-    <form onsubmit="handleCompleteOAuthProfile(event, '${roleChoice}')">
-      <label>Full Name</label>
-      <input id="oauth-name" required value="${esc(state.clerk?.user?.fullName || '')}" />
-      <label>Department</label>
-      <select id="oauth-dept">${depts}</select>
-      ${roleChoice === 'student' ? `
-        <label>USN</label>
-        <input id="oauth-usn" required placeholder="1VA25CI035" />
-        <div class="grid-2">
-          <div><label>Semester</label><select id="oauth-sem">${[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}">Semester ${n}</option>`).join('')}</select></div>
-          <div><label>Section</label><select id="oauth-sec"><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></div>
+const depts = `
+  <option value="DEPT001">Computer Science and Engineering</option>
+  <option value="DEPT002">Artificial Intelligence and Machine Learning</option>
+  <option value="DEPT003">Information Science and Engineering</option>
+  <option value="DEPT004">Electronics and Communication Engineering</option>
+  <option value="DEPT005">Mechanical Engineering</option>
+  <option value="DEPT006">Civil Engineering</option>`;
+
+return `${renderHeader()}<div class="lg"><div class="card">
+  <h1>Complete Your FAC-CON Profile</h1>
+  <p class="mu">Signed in as <strong>${esc(u.email)}</strong>. Select your institutional role to continue.</p>
+  ${flashHtml}
+
+  <div style="display:flex;gap:8px;margin:12px 0;">
+    <button type="button"
+      class="${roleChoice === 'student' ? 'b1' : 'b2'}"
+      onclick="window.selectOAuthRole('student')">
+      I am a Student
+    </button>
+
+    <button type="button"
+      class="${roleChoice === 'faculty' ? 'b1' : 'b2'}"
+      onclick="window.selectOAuthRole('faculty')">
+      I am Faculty
+    </button>
+  </div>
+
+  <form onsubmit="handleCompleteOAuthProfile(event, '${roleChoice}')">
+    <label>Full Name</label>
+    <input id="oauth-name" required value="${esc(state.clerk?.user?.fullName || '')}" />
+
+    <label>Department</label>
+    <select id="oauth-dept">${depts}</select>
+
+    ${roleChoice === 'student' ? `
+      <label>USN</label>
+      <input id="oauth-usn" required placeholder="1VA25CI035" />
+
+      <div class="grid-2">
+        <div>
+          <label>Semester</label>
+          <select id="oauth-sem">
+            ${[1,2,3,4,5,6,7,8].map(n => `<option value="${n}">Semester ${n}</option>`).join('')}
+          </select>
         </div>
-      ` : `
-        <label>Designation</label>
-        <input id="oauth-designation" required placeholder="Assistant Professor" />
-        <label>Cabin Location</label>
-        <input id="oauth-cabin" required placeholder="C Block, Room 208" />
-      `}
-      <div style="margin-top:14px;">
-        <button class="b1" type="submit">Save & Enter Portal</button>
+
+        <div>
+          <label>Section</label>
+          <select id="oauth-sec">
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+          </select>
+        </div>
       </div>
-    </form>
-  </div></div>`;
-}
+    ` : `
+      <label>Designation</label>
+      <input id="oauth-designation" required placeholder="Assistant Professor" />
 
-// Portal Actions
-async function loadSlots() {
-  if (!state.selectedFacultyId || !state.selectedDate) return;
-  try {
-    state.slots = await api(`/api/slots?faculty_id=${encodeURIComponent(state.selectedFacultyId)}&date=${encodeURIComponent(state.selectedDate)}&student_id=${encodeURIComponent(state.me.uid)}`);
-    state.selectedSlot = null;
-    render();
-  } catch (err) {
-    setFlash('er', err.message);
-  }
-}
+      <label>Cabin Location</label>
+      <input id="oauth-cabin" required placeholder="C Block, Room 208" />
+    `}
 
+    <div style="margin-top:14px;">
+      <button class="b1" type="submit">Save & Enter Portal</button>
+    </div>
+  </form>
+</div></div>`;
 async function submitBooking(e) {
   e.preventDefault();
   if (!state.selectedSlot) return setFlash('er', 'Please choose an open time slot.');
